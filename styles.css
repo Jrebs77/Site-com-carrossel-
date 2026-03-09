@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    background-color: #0f0f1e;
+    color: #fff;
+    font-size: 16px;
+    overflow: hidden
+}
+
+header {
+    position: fixed;
+    width: 90vw;
+    top: 0;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+}
+
+.logo {
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgb(173, 8, 8);
+    text-shadow: 0 0 10px rgb(96, 19, 5);
+}
+
+header nav ul {
+    display: flex;
+    gap: 48px;
+}
+
+header nav ul li {
+    cursor: pointer;
+    position: relative;
+    padding: 5px 0px;
+
+}
+
+header nav ul li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0px;
+    height: 2px;
+    background-color: rgb(187, 10, 10);
+    transition: width 0.2s ease;
+}
+
+header nav ul li:hover::after {
+
+    width: 100%;
+}
+
+.container {
+    height: 100vh;
+    position: relative;
+    background: linear-gradient(135deg, #0f0f1e 0%, #270f0f 100%);
+    overflow: hidden
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 500px;
+    height: 500px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            rgba(172, 9, 9, 0.533) 0%,
+            rgba(255, 0, 0, 0.166) 40%,
+            rgba(255, 0, 0, 0.025) 70%,
+            rgba(255, 0, 0, 0) 100%);
+    filter: blur(50px);
+    z-index: 1;
+    animation: pulse 4s infinite alternate;
+
+}
+
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(2);
+    }
+}
+
+.list {
+    height: 100%;
+    margin: 0 auto;
+    position: relative;
+    width: 80%;
+}
+
+.item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    /*animacao*/
+
+    transform: translateX(100vw);
+    transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out;
+}       
+
+.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.car-img {
+    width: 50%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.car-img img {
+    
+    filter: drop-shadow(0 0 30px rgba(185, 6, 6, 0.533));
+    max-width: 100%;
+    max-height: 70%;
+
+    /*animacao*/
+    transform: translateX(0);
+   
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    transition-delay: 0.8s;
+
+}
+
+.active.car-img img {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+.content {
+    width: 55%;
+    padding-right: 80px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 2;
+    flex-direction: column;
+
+}
+
+.car-tag {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: red;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+
+}
+
+.car-name {
+    font-size: 2rem;
+    font-family: "Orbitron", sans-serif;
+    line-height: 1.1;
+    margin-bottom: 20px;
+
+}
+
+.car-description {
+    font-size: 1rem;
+    color: #d0b8b8;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 800px;
+}
+
+.btn {
+    padding: 12px 16px;
+    background: linear-gradient(90deg, #940202, #ff0000);
+    border-radius: 30px;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.3);
+    background: linear-gradient(90deg, #a80909, #ff4d4d);
+}
+
+.arrows{
+    position:absolute;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    z-index: 999999;
+
+}
+
+.arrow-btn{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor:pointer;
+    background-color: #949292;
+    border: 1px solid #9f0000
+}
+
+.arrow-btn:hover{
+    background-color: #975454b6;
+    border-color: #ff0000;
+}
+
+.indicators{
+    position: absolute ;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    gap: 5px;
+}
+
+.numbers{
+    font-family: "Orbitron", sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff51;
+}
+
+.dots{
+    display: flex;
+    gap:10px;
+
+}
+
+.dot{
+    width: 40px;
+    height: 4px;
+    background-color: #ffffff51;
+    border-radius: 2px;
+}
+
+.dot.active{
+    background-color: #ff0000;
+    box-shadow: 0 0 10px #a80909;
+}
+
+.tech-circle{
+    position: absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius: 50%;
+    border: 1px solid #ff000045;
+}
+
+.circle:nth-child(1){
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 10%;
+}
+
+.circle:nth-child(2){
+    width: 250px;
+    height: 250px;
+    top: 65%;
+    left: 70%;
+}
+
+.circle:nth-child(3){
+    width: 150px;
+    height: 150px;
+    top: 70%;
+    left: 20%;
+}
+
+.circle:nth-child(4){
+    width: 130px;
+    height: 130px;
+    top: 10%;
+    left: 70%;
+}
